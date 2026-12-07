@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FundFlow · Morning Dashboard</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --text:#e6e8ec; --muted:#8b93a3;
+          --up:#2fbf71; --down:#e5534b; --flat:#c9a227; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f6f7f9; --card:#fff; --line:#e3e6eb; --text:#1b1f27; --muted:#667085; }
+  }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;
+         background:var(--bg); color:var(--text); }
+  main { max-width:1100px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:22px; margin:0 0 4px } h2 { font-size:17px; margin:28px 0 10px }
+  .muted { color:var(--muted); font-size:13px }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .big { font-size:26px; font-weight:650 }
+  .up { color:var(--up) } .down { color:var(--down) } .flat { color:var(--flat) }
+  .bar { height:8px; border-radius:4px; background:var(--line); position:relative; margin-top:8px; overflow:hidden }
+  .bar i { position:absolute; top:0; bottom:0; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden }
+  th,td { padding:9px 10px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap }
+  th:first-child,td:first-child { text-align:left } th { color:var(--muted); font-weight:500; font-size:13px }
+  .scroll { overflow-x:auto }
+  a { color:inherit } .tag { font-size:12px; padding:2px 8px; border-radius:20px; border:1px solid var(--line) }
+  .note { font-size:13px; color:var(--muted); white-space:normal; text-align:left; min-width:240px }
+  svg.spark { width:90px; height:24px; vertical-align:middle }
+</style>
+</head>
+<body>
+<main>
+  <h1>FundFlow · เงินไหลไปไหนสัปดาห์นี้</h1>
+  <div class="muted" id="meta">กำลังโหลด…</div>
+
+  <h2>ภาพรวม</h2>
+  <div class="grid" id="summary"></div>
+
+  <h2>อันดับกลุ่มสินทรัพย์ (Flow score จากผลตอบแทน 1 สัปดาห์ + Volume)</h2>
+  <div class="grid" id="groups"></div>
+
+  <h2>รายสินทรัพย์</h2>
+  <div class="scroll"><table id="assets"></table></div>
+
+  <h2>แผนเทรดร่าง (ตามแนวโน้ม + flow)</h2>
+  <div class="scroll"><table id="plans"></table></div>
+  <p class="muted">แผนเทรดคำนวณอัตโนมัติจาก SMA20/50, กรอบราคาสัปดาห์ล่าสุด และ ATR14 ใช้เป็นจุดเริ่มต้นวิเคราะห์ ไม่ใช่คำแนะนำการลงทุน</p>
+  <p class="muted" id="errors"></p>
+</main>
+<script>
+const TH = {Stocks:"หุ้น", Crypto:"คริปโต", Oil:"น้ำมัน", Gold:"ทองคำ", Bonds:"พันธบัตร", Dollar:"ดอลลาร์"};
+const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "flat";
+const pct = v => v == null ? "–" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+const num = v => v == null ? "–" : Math.abs(v) >= 1000 ? v.toLocaleString(undefined,{maximumFractionDigits:0})
+                 : v.toLocaleString(undefined,{maximumFractionDigits: Math.abs(v) < 10 ? 3 : 2});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tvLink = sym => `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}`;
+
+function spark(vals) {
+  const v = (vals||[]).filter(x => x != null); if (v.length < 2) return "";
+  const mn = Math.min(...v), mx = Math.max(...v), r = mx - mn || 1;
+  const pts = v.map((x,i) => `${(i/(v.length-1)*90).toFixed(1)},${(22-(x-mn)/r*20).toFixed(1)}`).join(" ");
+  const c = v[v.length-1] >= v[0] ? "var(--up)" : "var(--down)";
+  return `<svg class="spark" viewBox="0 0 90 24"><polyline fill="none" stroke="${c}" stroke-width="1.5" points="${pts}"/></svg>`;
+}
+
+fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
+  document.getElementById("meta").textContent = `อัปเดต ${d.generated_bkk} (เวลาไทย)`;
+  const regimeCls = d.regime === "Risk-on" ? "up" : d.regime === "Risk-off" ? "down" : "flat";
+  const top = d.group_rank[0], bottom = d.group_rank[d.group_rank.length-1];
+  let s = `<div class="card"><div class="muted">โหมดตลาด</div><div class="big ${regimeCls}">${esc(d.regime)}</div><div class="muted">risk score ${d.risk_score}</div></div>`;
+  if (top) s += `<div class="card"><div class="muted">เงินไหลเข้ามากสุด</div><div class="big up">${TH[top.group]||top.group}</div><div class="muted">score ${top.score}</div></div>`;
+  if (bottom) s += `<div class="card"><div class="muted">เงินไหลออกมากสุด</div><div class="big down">${TH[bottom.group]||bottom.group}</div><div class="muted">score ${bottom.score}</div></div>`;
+  for (const y of d.yields) s += `<div class="card"><div class="muted">${esc(y.name)} yield</div><div class="big">${y.last}%</div><div class="${cls(y.chg_1w_bp)}">${y.chg_1w_bp>0?"+":""}${y.chg_1w_bp} bp / สัปดาห์</div></div>`;
+  if (d.stablecoins) s += `<div class="card"><div class="muted">Stablecoin supply</div><div class="big">$${d.stablecoins.total_usd_bn}B</div><div class="${cls(d.stablecoins.chg_1w_usd_bn)}">${d.stablecoins.chg_1w_usd_bn>0?"+":""}${d.stablecoins.chg_1w_usd_bn}B / สัปดาห์</div></div>`;
+  document.getElementById("summary").innerHTML = s;
+
+  const maxAbs = Math.max(...d.group_rank.map(g => Math.abs(g.score)), 0.01);
+  document.getElementById("groups").innerHTML = d.group_rank.map((g,i) => {
+    const w = Math.abs(g.score)/maxAbs*50, left = g.score >= 0 ? 50 : 50 - w;
+    return `<div class="card"><div class="muted">#${i+1}</div><div class="big ${cls(g.score)}">${TH[g.group]||g.group}</div>
+      <div class="muted">score ${g.score}</div><div class="bar"><i style="left:${left}%;width:${w}%;background:${g.score>=0?"var(--up)":"var(--down)"}"></i></div></div>`;
+  }).join("");
+
+  const rows = [...d.assets].sort((a,b) => (b.score??-99) - (a.score??-99));
+  document.getElementById("assets").innerHTML =
+    `<tr><th>สินทรัพย์</th><th>กลุ่ม</th><th>ราคา</th><th>1 สัปดาห์</th><th>Volume vs 20D</th><th>แนวโน้ม</th><th>Flow score</th><th>30 วัน</th></tr>` +
+    rows.map(a => { const s = a.stats || {};
+      return `<tr><td><a href="${tvLink(a.tv)}" target="_blank" rel="noopener">${esc(a.name)}</a></td><td>${TH[a.group]||a.group}</td>
+      <td>${num(s.last)}</td><td class="${cls(s.ret_1w)}">${pct(s.ret_1w)}</td><td>${s.vol_ratio==null?"–":s.vol_ratio.toFixed(2)+"x"}</td>
+      <td><span class="tag ${s.trend==="up"?"up":s.trend==="down"?"down":"flat"}">${s.trend||"–"}</span></td>
+      <td class="${cls(a.score)}">${a.score??"–"}</td><td>${spark(s.spark)}</td></tr>`; }).join("");
+
+  document.getElementById("plans").innerHTML =
+    `<tr><th>สินทรัพย์</th><th>Bias</th><th>จุดเข้า</th><th>Stop loss</th><th>เป้าหมาย</th><th>R:R</th><th>หมายเหตุ</th></tr>` +
+    rows.filter(a => a.plan).map(a => { const p = a.plan;
+      const bc = p.bias === "Long" ? "up" : p.bias.startsWith("Short") ? "down" : "flat";
+      return `<tr><td><a href="${tvLink(a.tv)}" target="_blank" rel="noopener">${esc(a.name)}</a></td><td class="${bc}">${esc(p.bias)}</td>
+      <td>${num(p.entry)}</td><td>${num(p.stop)}</td><td>${num(p.target)}</td><td>${p.rr??"–"}</td><td class="note">${esc(p.note)}</td></tr>`; }).join("");
+
+  if (d.errors && d.errors.length) document.getElementById("errors").textContent = "ข้อมูลที่ดึงไม่ได้รอบนี้: " + d.errors.join(" | ");
+}).catch(e => { document.getElementById("meta").textContent = "โหลดข้อมูลไม่ได้: " + e; });
+</script>
+</body>
+</html>
