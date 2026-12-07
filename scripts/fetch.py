@@ -16,7 +16,7 @@ OUT = Path(__file__).resolve().parent.parent / "docs" / "data.json"
 
 # group, name, yahoo ticker, tradingview symbol
 ASSETS = [
-    ("Stocks", "SET Index", "^SET.BK", "SET:SET"),
+    ("Stocks", "SET Index", "^SET.BK|^SET|TDEX.BK", "SET:SET"),
     ("Stocks", "S&P 500", "^GSPC", "SP:SPX"),
     ("Stocks", "Nasdaq 100", "^NDX", "NASDAQ:NDX"),
     ("Stocks", "SPY ETF", "SPY", "AMEX:SPY"),
@@ -48,11 +48,19 @@ def atr(df, n=14):
     return tr.rolling(n).mean().iloc[-1]
 
 
-def asset_stats(ticker):
-    df = yf.Ticker(ticker).history(period="6mo", interval="1d", auto_adjust=False)
-    df = df.dropna(subset=["Close"])
-    if len(df) < 30:
-        return None
+def asset_stats(tickers):
+    """Try each '|'-separated Yahoo ticker until one returns enough history."""
+    df = None
+    for t in tickers.split("|"):
+        try:
+            df = yf.Ticker(t).history(period="6mo", interval="1d", auto_adjust=False)
+            df = df.dropna(subset=["Close"])
+        except Exception:
+            df = None
+        if df is not None and len(df) >= 30:
+            break
+    if df is None or len(df) < 30:
+        raise ValueError(f"not enough data from {tickers}")
     c = df["Close"]
     last = c.iloc[-1]
     # 1-week return: last close vs close ~7 calendar days earlier
@@ -181,7 +189,8 @@ def main():
         if not s or s["ret_1w"] is None:
             a["score"] = None
             continue
-        z = (s["ret_1w"] - mu) / (sd or 1)
+        # Scale by cross-asset volatility but keep the sign: negative return = outflow
+        z = s["ret_1w"] / (sd or 1)
         vr = s["vol_ratio"] or 1.0
         a["score"] = safe(z * (1 + 0.5 * (vr - 1)) if z > 0 else z * (1 + 0.5 * max(vr - 1, 0)), 2)
 
