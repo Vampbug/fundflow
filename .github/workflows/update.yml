@@ -2,12 +2,18 @@ name: Update dashboard
 
 on:
   schedule:
-    # 22:30 UTC = 05:30 Bangkok, so the page is ready by 06:00 (Actions cron can start late)
-    - cron: "30 22 * * *"
+    # GitHub cron is best-effort and can run hours late, so there are backups.
+    # Main trigger: a scheduled task calls workflow_dispatch at 05:13 Bangkok.
+    - cron: "17 21 * * *"   # 04:17 Bangkok
+    - cron: "47 22 * * *"   # 05:47 Bangkok
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -25,4 +31,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add docs/data.json
           git diff --cached --quiet || git commit -m "Update data $(date -u +%F)"
+          git pull --rebase -q origin main || true
           git push
