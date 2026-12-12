@@ -1,5 +1,5 @@
 {
- "generated_bkk": "2026-12-12 18:07",
+ "generated_bkk": "2026-12-12 19:00",
  "regime": "Neutral",
  "risk_score": 0.11,
  "group_rank": [
@@ -279,17 +279,17 @@
    "ticker": "BTC-USD",
    "tv": "BITSTAMP:BTCUSD",
    "stats": {
-    "last": 47666.1484,
-    "ret_1w": 10.8,
+    "last": 47653.3906,
+    "ret_1w": 10.77,
     "vol_ratio": 0.64,
-    "sma20": 53657.2471,
-    "sma50": 64995.4298,
+    "sma20": 53656.6092,
+    "sma50": 64995.1746,
     "trend": "down",
     "week_high": 51023.4492,
     "week_low": 45646.0156,
     "high_20d": 64478.3633,
     "low_20d": 40863.9297,
-    "atr14": 3894.3789,
+    "atr14": 3896.6007,
     "spark": [
      68249.2734,
      64128.0508,
@@ -320,19 +320,19 @@
      50420.1289,
      46876.6289,
      46930.4453,
-     47666.1484
+     47653.3906
     ],
     "as_of": "2026-12-12"
    },
    "plan": {
     "bias": "Short / Avoid",
     "entry": 51023.4492,
-    "stop": 56865.0176,
-    "target": 39340.3125,
+    "stop": 56868.3503,
+    "target": 39333.6471,
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": 1.68
+   "score": 1.67
   },
   {
    "group": "Crypto",
@@ -340,11 +340,11 @@
    "ticker": "ETH-USD",
    "tv": "BITSTAMP:ETHUSD",
    "stats": {
-    "last": 1462.0,
-    "ret_1w": 10.1,
+    "last": 1463.21,
+    "ret_1w": 10.19,
     "vol_ratio": 0.63,
-    "sma20": 1560.9109,
-    "sma50": 1873.906,
+    "sma20": 1560.9714,
+    "sma50": 1873.9302,
     "trend": "down",
     "week_high": 1539.8951,
     "week_low": 1402.7252,
@@ -381,7 +381,7 @@
      1509.6072,
      1448.0616,
      1448.6273,
-     1462.0
+     1463.21
     ],
     "as_of": "2026-12-12"
    },
@@ -393,7 +393,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": 1.56
+   "score": 1.57
   },
   {
    "group": "Crypto",
