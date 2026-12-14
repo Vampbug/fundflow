@@ -1,31 +1,31 @@
 {
- "generated_bkk": "2026-12-14 16:32",
+ "generated_bkk": "2026-12-14 17:17",
  "regime": "Risk-off",
- "risk_score": -0.85,
+ "risk_score": -0.88,
  "group_rank": [
   {
    "group": "Bonds",
-   "score": 0.46
+   "score": 0.47
   },
   {
    "group": "Dollar",
-   "score": 0.39
-  },
-  {
-   "group": "Crypto",
-   "score": -0.68
+   "score": 0.4
   },
   {
    "group": "Gold",
-   "score": -0.68
+   "score": -0.71
+  },
+  {
+   "group": "Crypto",
+   "score": -0.72
   },
   {
    "group": "Stocks",
-   "score": -0.9
+   "score": -0.93
   },
   {
    "group": "Oil",
-   "score": -2.28
+   "score": -2.26
   }
  ],
  "assets": [
@@ -88,7 +88,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": -0.42
+   "score": -0.43
   },
   {
    "group": "Stocks",
@@ -149,7 +149,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": -1.21
+   "score": -1.25
   },
   {
    "group": "Stocks",
@@ -210,7 +210,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": -0.81
+   "score": -0.84
   },
   {
    "group": "Stocks",
@@ -271,7 +271,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": -1.17
+   "score": -1.21
   },
   {
    "group": "Crypto",
@@ -279,17 +279,17 @@
    "ticker": "BTC-USD",
    "tv": "BITSTAMP:BTCUSD",
    "stats": {
-    "last": 46843.3711,
-    "ret_1w": -1.18,
+    "last": 46870.1211,
+    "ret_1w": -1.13,
     "vol_ratio": 0.46,
-    "sma20": 52327.5625,
-    "sma50": 63666.4341,
+    "sma20": 52328.9,
+    "sma50": 63666.9691,
     "trend": "down",
     "week_high": 50432.0352,
     "week_low": 45646.0156,
     "high_20d": 62104.9023,
     "low_20d": 40863.9297,
-    "atr14": 3714.3072,
+    "atr14": 3716.8474,
     "spark": [
      65305.0625,
      64855.8438,
@@ -320,15 +320,15 @@
      46930.4453,
      47602.0625,
      47585.7734,
-     46843.3711
+     46870.1211
     ],
     "as_of": "2026-12-14"
    },
    "plan": {
     "bias": "Short / Avoid",
     "entry": 50432.0352,
-    "stop": 56003.496,
-    "target": 39289.1136,
+    "stop": 56007.3063,
+    "target": 39281.493,
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
@@ -340,11 +340,11 @@
    "ticker": "ETH-USD",
    "tv": "BITSTAMP:ETHUSD",
    "stats": {
-    "last": 1462.51,
-    "ret_1w": 1.42,
-    "vol_ratio": 0.48,
-    "sma20": 1537.9708,
-    "sma50": 1838.8034,
+    "last": 1458.04,
+    "ret_1w": 1.11,
+    "vol_ratio": 0.49,
+    "sma20": 1537.7473,
+    "sma50": 1838.714,
     "trend": "down",
     "week_high": 1510.2111,
     "week_low": 1411.855,
@@ -381,7 +381,7 @@
      1448.6273,
      1457.7064,
      1469.5276,
-     1462.51
+     1458.04
     ],
     "as_of": "2026-12-14"
    },
@@ -393,7 +393,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": 0.39
+   "score": 0.32
   },
   {
    "group": "Crypto",
@@ -454,7 +454,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": -1.98
+   "score": -2.04
   },
   {
    "group": "Oil",
@@ -462,17 +462,17 @@
    "ticker": "CL=F",
    "tv": "NYMEX:CL1!",
    "stats": {
-    "last": 77.96,
-    "ret_1w": -4.45,
+    "last": 78.21,
+    "ret_1w": -4.14,
     "vol_ratio": 0.73,
-    "sma20": 82.8715,
-    "sma50": 90.0982,
+    "sma20": 82.884,
+    "sma50": 90.1032,
     "trend": "down",
     "week_high": 83.34,
     "week_low": 75.68,
     "high_20d": 89.49,
     "low_20d": 75.68,
-    "atr14": 3.1286,
+    "atr14": 3.1443,
     "spark": [
      96.46,
      96.09,
@@ -503,19 +503,19 @@
      82.01,
      81.91,
      77.2,
-     77.96
+     78.21
     ],
     "as_of": "2026-12-14"
    },
    "plan": {
     "bias": "Short / Avoid",
-    "entry": 82.8715,
-    "stop": 87.5644,
-    "target": 73.4857,
+    "entry": 82.884,
+    "stop": 87.6004,
+    "target": 73.4511,
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": -1.67
+   "score": -1.6
   },
   {
    "group": "Oil",
@@ -523,11 +523,11 @@
    "ticker": "BZ=F",
    "tv": "NYMEX:BB1!",
    "stats": {
-    "last": 83.83,
-    "ret_1w": -6.74,
+    "last": 84.12,
+    "ret_1w": -6.42,
     "vol_ratio": 0.82,
-    "sma20": 91.6185,
-    "sma50": 99.5862,
+    "sma20": 91.633,
+    "sma50": 99.592,
     "trend": "down",
     "week_high": 91.41,
     "week_low": 82.59,
@@ -564,7 +564,7 @@
      89.7,
      90.18,
      84.77,
-     83.83
+     84.12
     ],
     "as_of": "2026-12-14"
    },
@@ -576,7 +576,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": -2.53
+   "score": -2.48
   },
   {
    "group": "Oil",
@@ -637,7 +637,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": -2.63
+   "score": -2.71
   },
   {
    "group": "Gold",
@@ -645,11 +645,11 @@
    "ticker": "GC=F",
    "tv": "COMEX:GC1!",
    "stats": {
-    "last": 3714.1001,
-    "ret_1w": -1.87,
+    "last": 3712.0,
+    "ret_1w": -1.92,
     "vol_ratio": 0.72,
-    "sma20": 3708.16,
-    "sma50": 3931.044,
+    "sma20": 3708.055,
+    "sma50": 3931.002,
     "trend": "mixed",
     "week_high": 3881.2,
     "week_low": 3662.3,
@@ -686,7 +686,7 @@
      3801.8,
      3745.8,
      3743.7,
-     3714.1001
+     3712.0
     ],
     "as_of": "2026-12-14"
    },
@@ -698,7 +698,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 3881.2 or breakdown below 3662.3."
    },
-   "score": -0.7
+   "score": -0.74
   },
   {
    "group": "Gold",
@@ -759,7 +759,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 352.91 or breakdown below 337.3."
    },
-   "score": -0.66
+   "score": -0.68
   },
   {
    "group": "Bonds",
@@ -820,7 +820,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 82.13 or breakdown below 80.29."
    },
-   "score": 0.56
+   "score": 0.58
   },
   {
    "group": "Bonds",
@@ -881,7 +881,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 92.0 or breakdown below 90.81."
    },
-   "score": 0.35
+   "score": 0.36
   },
   {
    "group": "Dollar",
@@ -889,10 +889,10 @@
    "ticker": "DX-Y.NYB",
    "tv": "TVC:DXY",
    "stats": {
-    "last": 105.721,
+    "last": 105.718,
     "ret_1w": 1.03,
     "vol_ratio": null,
-    "sma20": 104.462,
+    "sma20": 104.4619,
     "sma50": 103.0526,
     "trend": "up",
     "week_high": 105.76,
@@ -930,19 +930,19 @@
      104.65,
      105.67,
      105.51,
-     105.721
+     105.718
     ],
     "as_of": "2026-12-14"
    },
    "plan": {
     "bias": "Long",
-    "entry": 104.462,
-    "stop": 103.5866,
-    "target": 106.2128,
+    "entry": 104.4619,
+    "stop": 103.5865,
+    "target": 106.2127,
     "rr": 2.0,
     "note": "Uptrend with inflow: buy pullback toward SMA20 / weekly low."
    },
-   "score": 0.39
+   "score": 0.4
   }
  ],
  "yields": [
