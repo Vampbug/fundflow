@@ -1,15 +1,15 @@
 {
- "generated_bkk": "2026-12-26 08:11",
+ "generated_bkk": "2026-12-26 09:40",
  "regime": "Risk-on",
- "risk_score": 1.57,
+ "risk_score": 1.58,
  "group_rank": [
   {
    "group": "Crypto",
-   "score": 1.56
+   "score": 1.59
   },
   {
    "group": "Stocks",
-   "score": 0.86
+   "score": 0.85
   },
   {
    "group": "Oil",
@@ -25,7 +25,7 @@
   },
   {
    "group": "Gold",
-   "score": -0.79
+   "score": -0.78
   }
  ],
  "assets": [
@@ -88,7 +88,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 9.96 or breakdown below 9.73."
    },
-   "score": 0.57
+   "score": 0.56
   },
   {
    "group": "Stocks",
@@ -149,7 +149,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 7436.5898 or breakdown below 7181.0601."
    },
-   "score": 1.14
+   "score": 1.12
   },
   {
    "group": "Stocks",
@@ -210,7 +210,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 28118.4492 or breakdown below 27245.5293."
    },
-   "score": 0.76
+   "score": 0.75
   },
   {
    "group": "Stocks",
@@ -271,7 +271,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 740.47 or breakdown below 714.69."
    },
-   "score": 0.98
+   "score": 0.97
   },
   {
    "group": "Crypto",
@@ -279,17 +279,17 @@
    "ticker": "BTC-USD",
    "tv": "BITSTAMP:BTCUSD",
    "stats": {
-    "last": 49768.6406,
-    "ret_1w": 5.79,
+    "last": 49935.3086,
+    "ret_1w": 6.14,
     "vol_ratio": 0.68,
-    "sma20": 46864.7904,
-    "sma50": 56602.872,
+    "sma20": 46873.1238,
+    "sma50": 56606.2053,
     "trend": "mixed",
-    "week_high": 49911.2188,
+    "week_high": 50038.7812,
     "week_low": 44472.0898,
     "high_20d": 51023.4492,
     "low_20d": 42477.9258,
-    "atr14": 2246.8502,
+    "atr14": 2256.4127,
     "spark": [
      60494.7109,
      59866.3711,
@@ -320,7 +320,7 @@
      47983.5195,
      46998.7852,
      49187.4961,
-     49768.6406
+     49935.3086
     ],
     "as_of": "2026-12-26"
    },
@@ -330,9 +330,9 @@
     "stop": null,
     "target": null,
     "rr": null,
-    "note": "Mixed signals. Watch breakout above 49911.2188 or breakdown below 44472.0898."
+    "note": "Mixed signals. Watch breakout above 50038.7812 or breakdown below 44472.0898."
    },
-   "score": 1.78
+   "score": 1.86
   },
   {
    "group": "Crypto",
@@ -340,17 +340,17 @@
    "ticker": "ETH-USD",
    "tv": "BITSTAMP:ETHUSD",
    "stats": {
-    "last": 1584.27,
-    "ret_1w": 1.34,
+    "last": 1586.23,
+    "ret_1w": 1.46,
     "vol_ratio": 0.72,
-    "sma20": 1475.5102,
-    "sma50": 1662.6349,
+    "sma20": 1475.6082,
+    "sma50": 1662.6741,
     "trend": "mixed",
     "week_high": 1601.1719,
     "week_low": 1447.1475,
     "high_20d": 1601.1719,
     "low_20d": 1303.34,
-    "atr14": 83.3688,
+    "atr14": 83.6823,
     "spark": [
      1687.7418,
      1661.0833,
@@ -381,7 +381,7 @@
      1545.0103,
      1524.1122,
      1559.9957,
-     1584.27
+     1586.23
     ],
     "as_of": "2026-12-26"
    },
@@ -393,7 +393,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 1601.1719 or breakdown below 1447.1475."
    },
-   "score": 0.42
+   "score": 0.45
   },
   {
    "group": "Crypto",
@@ -454,7 +454,7 @@
     "rr": 2.2,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": 2.49
+   "score": 2.45
   },
   {
    "group": "Oil",
@@ -576,7 +576,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 94.2 or breakdown below 88.47."
    },
-   "score": 0.47
+   "score": 0.46
   },
   {
    "group": "Oil",
@@ -698,7 +698,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": -0.86
+   "score": -0.85
   },
   {
    "group": "Gold",
@@ -759,7 +759,7 @@
     "rr": 2.0,
     "note": "Downtrend with outflow: sell rallies toward SMA20 / weekly high, or stay out."
    },
-   "score": -0.73
+   "score": -0.72
   },
   {
    "group": "Bonds",
@@ -881,7 +881,7 @@
     "rr": null,
     "note": "Mixed signals. Watch breakout above 90.98 or breakdown below 90.58."
    },
-   "score": -0.18
+   "score": -0.17
   },
   {
    "group": "Dollar",
@@ -960,8 +960,8 @@
   }
  ],
  "stablecoins": {
-  "total_usd_bn": 279.0,
-  "chg_1w_usd_bn": 0.18
+  "total_usd_bn": 278.9,
+  "chg_1w_usd_bn": 0.17
  },
  "errors": []
 }
